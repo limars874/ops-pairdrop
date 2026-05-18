@@ -1,0 +1,18 @@
+{
+  "sdpSemantics": "unified-plan",
+  "iceServers": [
+    {
+      "urls": [
+        "stun:<from-sops:server.host>:3478"
+      ]
+    },
+    {
+      "urls": [
+        "turn:<from-sops:server.host>:3478?transport=udp",
+        "turn:<from-sops:server.host>:3478?transport=tcp"
+      ],
+      "username": "<from-sops:turn.username>",
+      "credential": "<from-sops:turn.credential>"
+    }
+  ]
+}

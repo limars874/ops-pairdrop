@@ -1,0 +1,30 @@
+name: app-pairdrop
+
+services:
+  pairdrop:
+    image: ${PAIRDROP_IMAGE}
+    container_name: pairdrop
+    restart: unless-stopped
+    init: true
+    environment:
+      TZ: ${TZ}
+      WS_FALLBACK: ${WS_FALLBACK}
+      RATE_LIMIT: ${RATE_LIMIT}
+      DEBUG_MODE: ${DEBUG_MODE}
+      RTC_CONFIG: ${RTC_CONFIG}
+    volumes:
+      - ./rtc_config.json:${RTC_CONFIG}:ro
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - gateway_network
+
+networks:
+  gateway_network:
+    external: true
+    name: gateway_network
